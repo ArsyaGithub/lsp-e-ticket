@@ -47,7 +47,6 @@ class AuthController extends Controller
             return view('admin.dashboard', compact('schedules', 'bookings'));
         }
 
-        // Jika user, kirim data jadwal untuk dipesan
         $schedules = Schedule::where('stock', '>', 0)->get();
         return view('user.dashboard', compact('schedules'));
     }

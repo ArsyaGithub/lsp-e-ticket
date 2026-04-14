@@ -8,7 +8,6 @@ use Illuminate\Http\Request;
 
 class TransactionController extends Controller
 {
-    // Menyetujui transaksi → booking Lunas, stok dikurangi
     public function approve($id)
     {
         $transaction = Transaction::with('booking.schedule')->findOrFail($id);
@@ -19,17 +18,14 @@ class TransactionController extends Controller
                 'verified_at' => now(),
             ]);
 
-            // Update booking status menjadi Lunas
             $transaction->booking->update(['status' => 'Lunas']);
 
-            // Kurangi stok kursi
             $transaction->booking->schedule->decrement('stock', $transaction->booking->total_seats);
         }
 
         return redirect('/dashboard');
     }
 
-    // Menolak transaksi → booking Ditolak
     public function reject($id)
     {
         $transaction = Transaction::with('booking')->findOrFail($id);
@@ -40,7 +36,6 @@ class TransactionController extends Controller
                 'verified_at' => now(),
             ]);
 
-            // Update booking status menjadi Ditolak
             $transaction->booking->update(['status' => 'Ditolak']);
         }
 

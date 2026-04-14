@@ -9,22 +9,18 @@ use Illuminate\Support\Facades\Auth;
 
 class BookingController extends Controller
 {
-    // Menampilkan halaman detail sebelum memesan
     public function show($id)
     {
         $schedule = Schedule::findOrFail($id);
         return view('user.booking_detail', compact('schedule'));
     }
 
-    // Memproses pesanan ke database
     public function store(Request $request, $id)
     {
         $schedule = Schedule::findOrFail($id);
 
-        // Hitung total harga
         $total_price = $request->total_seats * $schedule->price;
 
-        // Simpan ke tabel Bookings dengan status Menunggu
         $booking = Booking::create([
             'user_id' => Auth::id(),
             'schedule_id' => $schedule->id,
@@ -33,13 +29,10 @@ class BookingController extends Controller
             'status' => 'Menunggu'
         ]);
 
-        // Stok akan dikurangi setelah admin menyetujui pesanan
 
-        // Redirect ke halaman konfirmasi pembayaran
         return redirect('/transaction/' . $booking->id . '/confirm');
     }
 
-    // Menampilkan riwayat pesanan user yang sedang login
     public function history()
     {
         $orders = Booking::where('user_id', Auth::id())

@@ -13,6 +13,7 @@ class Schedule extends Model
         'origin',
         'destination',
         'departure',
+        'arrival',
         'price',
         'stock',
     ];

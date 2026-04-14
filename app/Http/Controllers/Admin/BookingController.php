@@ -8,10 +8,8 @@ use Illuminate\Http\Request;
 
 class BookingController extends Controller
 {
-    // Melihat daftar semua pesanan dari semua user
     public function index()
     {
-        // Mengambil data booking beserta relasi user, schedule, dan transaction
         $bookings = Booking::with(['user', 'schedule', 'transaction'])->latest()->get();
         return view('admin.bookings.index', compact('bookings'));
     }

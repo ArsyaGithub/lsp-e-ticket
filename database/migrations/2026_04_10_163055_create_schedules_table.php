@@ -17,6 +17,7 @@ return new class extends Migration
             $table->string('origin');
             $table->string('destination');
             $table->datetime('departure');
+            $table->datetime('arrival');
             $table->integer('price');
             $table->integer('stock');
             $table->timestamps();

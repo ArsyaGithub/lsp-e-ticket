@@ -5,11 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>E-Ticket System - Beranda</title>
 
-    <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.bunny.net">
     <link href="https://fonts.bunny.net/css?family=plus-jakarta-sans:400,500,600,700,800" rel="stylesheet" />
 
-    <!-- Styles / Scripts -->
     @if (file_exists(public_path('build/manifest.json')) || file_exists(public_path('hot')))
         @vite(['resources/css/app.css', 'resources/js/app.js'])
     @endif
@@ -19,11 +17,9 @@
 </head>
 <body class="antialiased bg-slate-50 text-slate-800 selection:bg-indigo-500 selection:text-white">
 
-    <!-- Navbar -->
     <nav class="fixed w-full z-50 transition-all duration-300 bg-white/80 backdrop-blur-md border-b border-slate-200/50">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex justify-between items-center h-20">
-                <!-- Logo -->
                 <div class="flex-shrink-0 flex items-center gap-2 cursor-pointer">
                     <div class="w-10 h-10 rounded-xl bg-indigo-600 flex items-center justify-center text-white font-bold text-xl shadow-lg shadow-indigo-200">
                         <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
@@ -31,14 +27,8 @@
                     <span class="font-bold text-2xl tracking-tight text-slate-900">E-Ticket.</span>
                 </div>
 
-                <!-- Navigation Links -->
-                <div class="hidden md:flex space-x-8 items-center">
-                    <a href="#features" class="text-slate-600 hover:text-indigo-600 font-medium transition-colors">Fitur Utama</a>
-                    <a href="#" class="text-slate-600 hover:text-indigo-600 font-medium transition-colors">Destinasi</a>
-                    <a href="#" class="text-slate-600 hover:text-indigo-600 font-medium transition-colors">Testimoni</a>
-                </div>
+               
 
-                <!-- Auth Buttons -->
                 <div class="flex items-center space-x-4">
                     @auth
                         <a href="{{ url('/dashboard') }}" class="px-5 py-2.5 rounded-full bg-indigo-600 text-white font-semibold hover:bg-indigo-700 transition-all shadow-md hover:shadow-indigo-200 hover:-translate-y-0.5">
@@ -57,9 +47,7 @@
         </div>
     </nav>
 
-    <!-- Hero Section -->
     <div class="relative pt-32 pb-20 lg:pt-48 lg:pb-32 overflow-hidden">
-        <!-- Background Elements -->
         <div class="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-indigo-50 via-white to-white"></div>
         <div class="absolute right-0 top-0 -translate-y-12 translate-x-1/3 -z-10 opacity-30">
             <div class="w-96 h-96 rounded-full bg-indigo-300 blur-3xl"></div>
@@ -105,52 +93,10 @@
                 @endauth
             </div>
             
-            <!-- Dashboard Mockup Element -->
-            <div class="mt-20 mx-auto max-w-6xl relative animate-fade-in-up" style="animation-delay: 500ms;">
-                <div class="absolute -inset-1 bg-gradient-to-r from-indigo-500 to-blue-500 rounded-2xl blur opacity-20"></div>
-                <div class="relative rounded-2xl bg-white border border-slate-200/60 shadow-2xl overflow-hidden flex flex-col items-center h-auto sm:h-96 w-full pt-8 px-8 text-center">
-                    
-                    <div class="w-full h-8 flex justify-start items-center gap-2 mb-6 border-b border-slate-100 pb-4">
-                        <div class="w-3 h-3 rounded-full bg-slate-200"></div>
-                        <div class="w-3 h-3 rounded-full bg-slate-200"></div>
-                        <div class="w-3 h-3 rounded-full bg-slate-200"></div>
-                    </div>
-                
-                   <div class="w-full max-w-5xl space-y-4">
-                       <div class="h-10 w-48 bg-slate-100 rounded-lg animate-pulse mb-8"></div>
-                       <div class="grid grid-cols-1 md:grid-cols-3 gap-6 opacity-80">
-                           <div class="h-44 bg-slate-50 border border-slate-100 p-6 rounded-xl flex flex-col justify-between">
-                               <div>
-                                    <div class="h-6 w-24 bg-indigo-100 rounded-md mb-4 inline-block"></div>
-                                    <div class="h-4 w-3/4 bg-slate-200 rounded-md mb-2"></div>
-                                    <div class="h-4 w-1/2 bg-slate-200 rounded-md mb-6"></div>
-                               </div>
-                               <div class="h-10 w-full bg-indigo-50 rounded-lg"></div>
-                           </div>
-                           <div class="h-44 bg-slate-50 border border-slate-100 p-6 rounded-xl flex flex-col justify-between">
-                               <div>
-                                    <div class="h-6 w-24 bg-blue-100 rounded-md mb-4 inline-block"></div>
-                                    <div class="h-4 w-3/4 bg-slate-200 rounded-md mb-2"></div>
-                                    <div class="h-4 w-1/2 bg-slate-200 rounded-md mb-6"></div>
-                               </div>
-                               <div class="h-10 w-full bg-indigo-50 rounded-lg"></div>
-                           </div>
-                           <div class="h-44 bg-slate-50 border border-slate-100 p-6 rounded-xl flex-col justify-between hidden md:flex">
-                               <div>
-                                    <div class="h-6 w-24 bg-emerald-100 rounded-md mb-4 inline-block"></div>
-                                    <div class="h-4 w-3/4 bg-slate-200 rounded-md mb-2"></div>
-                                    <div class="h-4 w-1/2 bg-slate-200 rounded-md mb-6"></div>
-                               </div>
-                               <div class="h-10 w-full bg-indigo-50 rounded-lg"></div>
-                           </div>
-                       </div>
-                   </div>
-                </div>
-            </div>
+            
         </div>
     </div>
 
-    <!-- Features Section -->
     <div id="features" class="py-24 bg-white relative">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center max-w-3xl mx-auto mb-16">
@@ -164,7 +110,6 @@
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
-                <!-- Feature 1 -->
                 <div class="bg-slate-50 rounded-2xl p-8 hover:bg-white hover:shadow-xl hover:shadow-indigo-100/50 transition-all duration-300 border border-transparent hover:border-slate-100 hover:-translate-y-2 group">
                     <div class="w-14 h-14 rounded-xl bg-indigo-100 text-indigo-600 flex items-center justify-center mb-6 group-hover:scale-110 group-hover:bg-indigo-600 group-hover:text-white transition-all">
                         <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
@@ -173,7 +118,6 @@
                     <p class="text-slate-600 leading-relaxed">Booking tiket impian Anda dalam hitungan detik. Antarmuka yang intuitif membantu Anda menyelesaikan transaksi tanpa ribet.</p>
                 </div>
 
-                <!-- Feature 2 -->
                 <div class="bg-slate-50 rounded-2xl p-8 hover:bg-white hover:shadow-xl hover:shadow-indigo-100/50 transition-all duration-300 border border-transparent hover:border-slate-100 hover:-translate-y-2 group">
                     <div class="w-14 h-14 rounded-xl bg-blue-100 text-blue-600 flex items-center justify-center mb-6 group-hover:scale-110 group-hover:bg-blue-600 group-hover:text-white transition-all">
                         <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path></svg>
@@ -182,7 +126,6 @@
                     <p class="text-slate-600 leading-relaxed">Sistem pembayaran yang dijamin keamanannya dan verifikasi admin real-time memastikan tiket yang Anda booking 100% valid.</p>
                 </div>
 
-                <!-- Feature 3 -->
                 <div class="bg-slate-50 rounded-2xl p-8 hover:bg-white hover:shadow-xl hover:shadow-indigo-100/50 transition-all duration-300 border border-transparent hover:border-slate-100 hover:-translate-y-2 group">
                     <div class="w-14 h-14 rounded-xl bg-purple-100 text-purple-600 flex items-center justify-center mb-6 group-hover:scale-110 group-hover:bg-purple-600 group-hover:text-white transition-all">
                         <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
@@ -194,7 +137,6 @@
         </div>
     </div>
 
-    <!-- CTA Section -->
     <div class="bg-slate-900 py-20 relative overflow-hidden">
         <div class="absolute inset-0 overflow-hidden">
             <div class="absolute -top-1/2 -right-1/4 w-full h-full bg-gradient-to-b from-indigo-500/20 to-transparent rounded-full blur-3xl mix-blend-overlay transform -rotate-12"></div>
@@ -217,7 +159,6 @@
         </div>
     </div>
 
-    <!-- Footer -->
     <footer class="bg-slate-950 text-slate-400 py-12 border-t border-slate-800">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center gap-6">
             <div class="flex items-center gap-2">

@@ -1,81 +1,102 @@
-# ✈️ E-Ticketing Easy
-> **Solusi Manajemen Tiket Pesawat Sederhana & Efisien**
+# LSP E-Ticket
 
-Aplikasi ini dibangun khusus untuk kebutuhan **LSP RPL (Rekayasa Perangkat Lunak)**. Fokus utama proyek ini adalah kemudahan penggunaan (*user-friendly*) dan implementasi logika *backend* yang solid menggunakan Laravel 11.
+Aplikasi E-Ticketing berbasis web yang dibangun menggunakan **Laravel 13**. Aplikasi ini dirancang untuk memudahkan proses pemesanan tiket dengan fitur manajemen jadwal, pemesanan (booking), dan konfirmasi pembayaran. Sistem ini mendukung dua jenis pengguna: **User** (pelanggan) dan **Admin** (pengelola).
 
-![Laravel](https://img.shields.io/badge/laravel-%23FF2D20.svg?style=for-the-badge&logo=laravel&logoColor=white)
-![PHP](https://img.shields.io/badge/php-%23777BB4.svg?style=for-the-badge&logo=php&logoColor=white)
-![MySQL](https://img.shields.io/badge/mysql-%2300f.svg?style=for-the-badge&logo=mysql&logoColor=white)
-
----
-
-## 📌 Fitur Utama
+## Fitur Utama
 
 ### 👤 Pengguna (User)
-- [x] **Authentication:** Registrasi dan Login akun.
-- [x] **Smart Dashboard:** Menampilkan jadwal penerbangan yang masih memiliki stok.
-- [x] **Direct Booking:** Pilih jumlah kursi dengan kalkulasi harga otomatis (Real-time JS).
-- [x] **Order History:** Pantau semua riwayat perjalanan yang telah dipesan.
+*   **Autentikasi:** Mendaftar (Register) dan Masuk (Login) ke dalam sistem.
+*   **Dashboard:** Halaman utama pengguna setelah login.
+*   **Pemesanan Tiket:** Melihat jadwal yang tersedia dan melakukan pemesanan (booking).
+*   **Konfirmasi Pembayaran:** Mengunggah bukti pembayaran untuk pemesanan yang telah dilakukan.
+*   **Riwayat Pemesanan:** Melihat status dan riwayat tiket yang sudah dipesan.
 
-### 🔑 Administrator
-- [x] **Schedule Management:** Full CRUD (Create, Read, Update, Delete) jadwal pesawat.
-- [x] **Transaction Monitoring:** Melihat data pemesanan dari seluruh user secara terpusat.
-- [x] **Automatic Stock Control:** Stok berkurang otomatis setiap kali transaksi berhasil.
+### 🛡️ Administrator (Admin)
+*   **Manajemen Jadwal:** Menambahkan (Create), mengedit (Update), menghapus (Delete), dan melihat (Read) jadwal tiket.
+*   **Manajemen Pemesanan:** Melihat seluruh data pemesanan tiket dari pengguna.
+*   **Verifikasi Transaksi:** Menyetujui (Approve) atau menolak (Reject) bukti pembayaran yang diunggah oleh pengguna.
 
----
+## Struktur Database & Model
 
-## 📂 Struktur Database
+Aplikasi ini menggunakan beberapa entitas utama:
+1.  **User:** Data pengguna aplikasi (termasuk peran/role admin dan user).
+2.  **Schedule:** Data jadwal (keberangkatan, harga, ketersediaan, dll).
+3.  **Booking:** Data pemesanan tiket yang terhubung antara pengguna dan jadwal.
+4.  **Transaction:** Data pembayaran yang terkait dengan pemesanan tiket.
 
-| Tabel | Deskripsi | Field Kunci |
-| :--- | :--- | :--- |
-| **Users** | Akun pengguna & level akses | `id`, `name`, `email`, `role` |
-| **Schedules** | Data jadwal penerbangan | `plane_name`, `origin`, `destination`, `stock` |
-| **Bookings** | Riwayat transaksi | `user_id`, `schedule_id`, `total_price` |
+## Persyaratan Sistem (Requirements)
 
----
+Sebelum menjalankan aplikasi, pastikan sistem Anda memenuhi persyaratan berikut:
+*   PHP ^8.3
+*   Composer
+*   Node.js & NPM
+*   Database server (MySQL, PostgreSQL, atau SQLite)
 
-## ⚙️ Cara Instalasi
+## Cara Instalasi & Menjalankan Aplikasi
 
-Ikuti langkah-langkah di bawah ini untuk menjalankan project di lokal:
+Ikuti langkah-langkah di bawah ini untuk menjalankan aplikasi secara lokal:
 
-1. **Clone Project**
-   ```bash
-   git clone [https://github.com/username/e-ticketing-easy.git](https://github.com/username/e-ticketing-easy.git)
-   cd e-ticketing-easy
-Dependencies & Environment
+1.  **Clone repositori ini:**
+    ```bash
+    git clone <repository_url>
+    cd lsp-e-ticket
+    ```
 
-Bash
-composer install
-cp .env.example .env
-php artisan key:generate
-Database Setup
+2.  **Install dependensi PHP via Composer:**
+    ```bash
+    composer install
+    ```
 
-Buat database baru di phpMyAdmin.
+3.  **Install dependensi Node.js via NPM:**
+    ```bash
+    npm install
+    # kemudian jalankan build frontend
+    npm run build
+    ```
+    *(Atau gunakan perintah otomatis dari composer: `composer run setup`)*
 
-Update konfigurasi database di file .env.
+4.  **Siapkan file Environment:**
+    Duplikat file `.env.example` menjadi `.env`.
+    ```bash
+    cp .env.example .env
+    ```
+    Buka file `.env` dan atur konfigurasi database sesuai dengan lingkungan lokal Anda:
+    ```env
+    DB_CONNECTION=mysql (atau sqlite, dll)
+    DB_HOST=127.0.0.1
+    DB_PORT=3306
+    DB_DATABASE=nama_database_anda
+    DB_USERNAME=root
+    DB_PASSWORD=
+    ```
 
-Jalankan migrasi:
+5.  **Generate Application Key CLI:**
+    ```bash
+    php artisan key:generate
+    ```
 
-Bash
-php artisan migrate
-Launch!
+6.  **Jalankan Migrasi Database:**
+    ```bash
+    php artisan migrate
+    ```
 
-Bash
-php artisan serve
-Buka: http://localhost:8000
+7.  **Jalankan Development Server:**
+    Untuk menjalankan server Laravel dan Vite secara bersamaan dalam mode pengembangan, Anda bisa menggunakan perintah bawaan Laravel (via concurrently) jika didukung, atau jalankan terpisah:
+    ```bash
+    # Terminal 1 (Backend)
+    php artisan serve
 
-📁 Struktur Folder Penting
-Agar mudah dalam pengembangan, berikut adalah letak file-file utamanya:
+    # Terminal 2 (Frontend HMR)
+    npm run dev
+    ```
 
-Plaintext
-app/
- └── Http/Controllers/
-      ├── AuthController.php        # Logika Login/Register
-      ├── BookingController.php     # Logika Pemesanan User
-      └── Admin/
-           ├── ScheduleController.php # CRUD Jadwal Admin
-           └── BookingController.php  # Monitoring Admin
-resources/views/
- ├── auth/      # Tampilan Login/Register
- ├── user/      # Dashboard & History User
- └── admin/     # Panel Kendali Admin
+Aplikasi kini dapat diakses di `http://127.0.0.1:8000`.
+
+## Teknologi yang Digunakan
+*   **Framework:** Laravel v13
+*   **Frontend Tools:** Vite
+*   **Bahasa Pemrograman:** PHP 8.3 & JavaScript.
+*   **Manajemen Paket:** Composer & NPM.
+
+## Lisensi
+Laravel framework bersifat open-sourced web framework dengan lisensi [MIT license](https://opensource.org/licenses/MIT).
